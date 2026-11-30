@@ -7,7 +7,7 @@ from .pricing import calculate_price
 from .demand import get_demand_multiplier
 from .alternatives import find_alternatives
 from .ai_recommender import recommend_alternatives
-
+from .company_settings import get_weekend_surcharge
 
 class CarNotFoundError(Exception):
     pass
@@ -47,7 +47,7 @@ def create_conflict(db, company_id, car, data, message):
     )
 
 
-def create_reservation(db, company_id, data):
+def create_reservation(db, company_id, data, user_id=None):
     if data.end_date <= data.start_date:
         raise ValueError("Incorrect reservation dates")
 
@@ -108,18 +108,22 @@ def create_reservation(db, company_id, data):
         data.end_date
     )
 
+    weekend_surcharge = get_weekend_surcharge(db, company_id)
+
     total_price = calculate_price(
         car.base_price,
         data.start_date,
         data.end_date,
         data.driver_age,
         car,
-        demand_multiplier
+        demand_multiplier,
+        weekend_surcharge
     )
 
     reservation = Reservation(
         company_id=company_id,
         car_id=car.id,
+        user_id=user_id,
         start_date=data.start_date,
         end_date=data.end_date,
         driver_age=data.driver_age,

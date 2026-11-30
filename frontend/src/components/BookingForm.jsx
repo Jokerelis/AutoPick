@@ -46,7 +46,7 @@ export default function BookingForm({ car, cars, session, onClose }) {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'X-API-Key': session.apiKey
+            'Authorization': `Bearer ${session.token}`
           },
           body: JSON.stringify({
             ...form,

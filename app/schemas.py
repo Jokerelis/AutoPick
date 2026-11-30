@@ -10,3 +10,19 @@ class ReservationCreate(BaseModel):
     driving_experience: float = Field(ge=0)
 
     preferred_body_type: str | None = None
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+class CarCreate(BaseModel):
+    brand: str
+    model: str
+    category: str
+    body_type: str
+    is_4x4: bool
+    base_price: float = Field(gt=0)
+    status: str = "Available"
+
+class CompanySettingsUpdate(BaseModel):
+    weekend_surcharge: float = Field(ge=0, le=1)

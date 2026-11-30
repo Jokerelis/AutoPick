@@ -39,6 +39,11 @@ class Reservation(Base):
         ForeignKey('cars.id'),
         nullable=False
     )
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=True
+    )
 
     start_date = Column(Date, nullable=False)
     end_date = Column(Date, nullable=False)
@@ -47,3 +52,36 @@ class Reservation(Base):
     driving_experience = Column(Float, nullable=False)
     total_price = Column(Float, nullable=False)
     status = Column(String(30), default = "Confirmed")
+
+class User(Base):
+    __tablename__ = 'users'
+
+    id = Column(Integer, primary_key=True)
+
+    company_id = Column(
+        Integer,
+        ForeignKey('companies.id'),
+        nullable=False
+    )
+
+    username = Column(String(100), nullable=False, unique=True)
+    password_hash = Column(String(255), nullable=False)
+    role = Column(String(20), nullable=False, default="CLIENT")
+
+class CompanySettings(Base):
+    __tablename__ = "company_settings"
+
+    id = Column(Integer, primary_key=True)
+
+    company_id = Column(
+        Integer,
+        ForeignKey("companies.id"),
+        nullable=False,
+        unique=True
+    )
+
+    weekend_surcharge = Column(
+        Float,
+        nullable=False,
+        default=0.0
+    )

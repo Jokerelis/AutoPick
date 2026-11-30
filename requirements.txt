@@ -6,3 +6,5 @@ python-dotenv
 openai
 pytest
 httpx
+bcrypt
+PyJWT

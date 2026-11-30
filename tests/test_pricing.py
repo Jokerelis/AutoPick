@@ -96,3 +96,59 @@ def test_invalid_dates():
             30,
             car
         )
+
+def test_weekend_surcharge():
+    car = make_car("Economic", "Hatchback")
+
+    price = calculate_price(
+        40,
+        date(2026, 12, 5),
+        date(2026, 12, 7),
+        30,
+        car,
+        weekend_surcharge=0.15
+    )
+
+    assert price == 92.00
+
+def test_weekday_without_surcharge():
+    car = make_car("Economic", "Hatchback")
+
+    price = calculate_price(
+        40,
+        date(2026, 12, 1),
+        date(2026, 12, 4),
+        30,
+        car,
+        weekend_surcharge=0.15
+    )
+
+    assert price == 120.00
+
+def test_mixed_weekend_surcharge():
+    car = make_car("Economic", "Hatchback")
+
+    price = calculate_price(
+        40,
+        date(2026, 12, 4),
+        date(2026, 12, 7),
+        30,
+        car,
+        weekend_surcharge=0.15
+    )
+
+    assert price == 132.00
+
+def test_disabled_weekend_surcharge():
+    car = make_car("Economic", "Hatchback")
+
+    price = calculate_price(
+        40,
+        date(2026, 12, 5),
+        date(2026, 12, 7),
+        30,
+        car,
+        weekend_surcharge=0.0
+    )
+
+    assert price == 80.00

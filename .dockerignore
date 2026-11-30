@@ -1,0 +1,10 @@
+.venv
+.idea
+.git
+.env
+__pycache__
+**/__pycache__
+.pytest_cache
+frontend
+*.db
+*.rar

@@ -3,6 +3,7 @@ from sqlalchemy import select
 from .models import Car, Reservation
 from .pricing import calculate_price
 from .demand import get_demand_multiplier
+from .company_settings import get_weekend_surcharge
 
 def find_alternatives(
         db, company_id, original_car,
@@ -17,6 +18,7 @@ def find_alternatives(
         ).order_by(Car.base_price)
     ).all()
     alternatives = []
+    weekend_surcharge = get_weekend_surcharge(db, company_id)
 
     for car in cars:
         conflict = db.scalar(
@@ -32,7 +34,15 @@ def find_alternatives(
             continue
 
         demand = get_demand_multiplier(db, company_id, car, start_date, end_date)
-        price = calculate_price(car.base_price,start_date,end_date,driver_age,car,demand)
+        price = calculate_price(
+            car.base_price,
+            start_date,
+            end_date,
+            driver_age,
+            car,
+            demand,
+            weekend_surcharge
+        )
         alternatives.append({
             "car_id": car.id,
             "brand": car.brand,
